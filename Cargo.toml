@@ -1,0 +1,37 @@
+[package]
+name = "snip"
+version = "0.1.0"
+edition = "2021"
+description = "Tiny, low-overhead instant-replay clipper for Windows (ShadowPlay/Medal/ReplaySorcery-style)"
+
+[[bin]]
+name = "snip"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"     # optimize for size — we want a tiny exe
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
+
+[dependencies]
+# Single OS dependency: the Windows crate gives us DXGI Desktop Duplication
+# (capture), Media Foundation (cross-vendor HW encode: NVENC/AMF/QSV via one API),
+# WASAPI (audio), and Win32 (tray + global hotkeys). No ffmpeg, no GPL.
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Media_MediaFoundation",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+]
